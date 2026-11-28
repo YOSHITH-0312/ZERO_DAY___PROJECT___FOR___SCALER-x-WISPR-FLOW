@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroDay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>ZeroDay</h1>
+    <p class="tag">Speak the visit. Get the record and the warning signs.</p>
+  </div>
+  <span id="mode" class="chip">Checking…</span>
+</header>
+<p class="notice">Decision-support prototype. It does not diagnose and does not replace ASHA/PHC protocols. Do not enter real patient names or details in this demo.</p>
+
+<main>
+  <section class="panel" aria-labelledby="speak-h">
+    <h2 id="speak-h">Visit note</h2>
+    <div class="row">
+      <label for="lang">Language</label>
+      <select id="lang">
+        <option value="te-IN">Telugu</option>
+        <option value="hi-IN">Hindi / Hinglish</option>
+        <option value="en-IN" selected>English (India)</option>
+      </select>
+      <button id="mic" class="mic" type="button" aria-pressed="false">Start speaking</button>
+    </div>
+    <textarea id="text" rows="6" placeholder="Speak, type, or pick a sample note below."></textarea>
+    <p id="mic-msg" class="hint" role="status"></p>
+    <div class="row samples">
+      <span>Sample notes</span>
+      <button class="ghost" data-sample="en" type="button">Pregnant, high BP</button>
+      <button class="ghost" data-sample="hi" type="button">Hinglish, fever</button>
+      <button class="ghost" data-sample="te" type="button">Telugu</button>
+      <button class="ghost" data-sample="nb" type="button">Newborn</button>
+    </div>
+    <button id="go" class="primary" type="button">Make record</button>
+  </section>
+
+  <section id="result" class="panel" hidden aria-live="polite">
+    <div id="banner" class="banner"></div>
+    <div id="warnings" class="hint"></div>
+    <h2>Record</h2>
+    <dl id="fields" class="fields"></dl>
+    <h3>Summary (English)</h3>
+    <p id="summary" class="summary"></p>
+    <div id="followups" class="followups"></div>
+    <div class="row"><button id="export" class="ghost" type="button">Download ABDM-style JSON</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>Saved visits</h2>
+    <ul id="history" class="history"><li class="hint">No visits saved yet. Make a record and it will appear here.</li></ul>
+  </section>
+</main>
+<footer class="notice small">Saved visits are visible only to this browser and are deleted from the server after 7 days. You can delete any visit sooner.</footer>
+<script src="app.js"></script>
+</body>
+</html>
