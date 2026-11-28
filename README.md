@@ -1,4 +1,4 @@
-![ZeroDay](zeroday-social-preview.png)
+![ZeroDay](zeroday-social-preview.png.jpeg)
 # ZeroDay
 
 A voice-first prototype for ASHA workers and PHC doctors. The worker speaks a visit note in
